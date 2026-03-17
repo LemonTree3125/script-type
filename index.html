@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-theme="serika-dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>script-type</title>
+    <meta
+      name="description"
+      content="A Monkeytype-inspired typing test built with plain HTML, CSS, and JavaScript."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <p class="eyebrow">monkeytype-inspired typing</p>
+          <h1>script-type</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="focus-button" class="ghost-button" type="button">
+            focus
+          </button>
+        </div>
+      </header>
+
+      <section class="control-panel" aria-label="Test controls">
+        <div class="control-group" role="group" aria-label="Test mode">
+          <button class="control-button" type="button" data-mode="time">
+            time
+          </button>
+          <button class="control-button" type="button" data-mode="words">
+            words
+          </button>
+        </div>
+
+        <div
+          id="value-buttons"
+          class="control-group"
+          role="group"
+          aria-label="Test length"
+        ></div>
+
+        <div class="control-group" role="group" aria-label="Typing options">
+          <button
+            id="punctuation-toggle"
+            class="control-button"
+            type="button"
+            aria-pressed="false"
+          >
+            punctuation
+          </button>
+        </div>
+
+        <div class="control-group" role="group" aria-label="Theme">
+          <button
+            class="control-button"
+            type="button"
+            data-theme-option="serika-dark"
+          >
+            serika
+          </button>
+          <button
+            class="control-button"
+            type="button"
+            data-theme-option="paper-light"
+          >
+            paper
+          </button>
+        </div>
+      </section>
+
+      <section id="stats-strip" class="stats-strip" aria-label="Run statistics" hidden>
+        <article class="stat-card">
+          <span class="stat-label">wpm</span>
+          <strong class="stat-value" id="wpm-stat">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">raw</span>
+          <strong class="stat-value" id="raw-stat">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">accuracy</span>
+          <strong class="stat-value" id="accuracy-stat">100%</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">timer</span>
+          <strong class="stat-value" id="timer-stat">30</strong>
+        </article>
+      </section>
+
+      <main class="typing-card">
+        <div class="typing-header">
+          <p id="status-message" class="status-message" aria-live="polite">
+            click here or start typing to begin
+          </p>
+          <p id="test-type-label" class="test-type-label">time 30 / punctuation off</p>
+        </div>
+
+        <div
+          id="typing-surface"
+          class="typing-surface"
+          tabindex="0"
+          aria-label="Typing test area"
+        >
+          <div id="word-stream" class="word-stream"></div>
+          <div id="typing-caret" class="typing-caret" aria-hidden="true"></div>
+          <textarea
+            id="typing-input"
+            class="typing-input"
+            tabindex="-1"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            inputmode="text"
+            aria-hidden="true"
+          ></textarea>
+        </div>
+
+        <p id="surface-hint" class="surface-hint">click here or start typing • results appear after the run</p>
+      </main>
+
+      <section id="results-panel" class="results-panel" hidden aria-labelledby="results-title">
+        <div class="results-header">
+          <div>
+            <p class="eyebrow">session summary</p>
+            <h2 id="results-title">test complete</h2>
+          </div>
+          <p class="results-hint">press tab for next round</p>
+        </div>
+
+        <div class="results-grid">
+          <article class="result-card">
+            <span class="result-label">wpm</span>
+            <strong class="result-value" id="result-wpm">0</strong>
+          </article>
+          <article class="result-card">
+            <span class="result-label">raw</span>
+            <strong class="result-value" id="result-raw">0</strong>
+          </article>
+          <article class="result-card">
+            <span class="result-label">accuracy</span>
+            <strong class="result-value" id="result-accuracy">100%</strong>
+          </article>
+          <article class="result-card">
+            <span class="result-label">characters</span>
+            <strong class="result-value result-value--compact" id="result-characters">
+              0 / 0 / 0 / 0
+            </strong>
+            <span class="result-meta">c / i / e / m</span>
+          </article>
+          <article class="result-card">
+            <span class="result-label">errors</span>
+            <strong class="result-value" id="result-errors">0</strong>
+          </article>
+          <article class="result-card">
+            <span class="result-label">test type</span>
+            <strong class="result-value result-value--compact" id="result-type">
+              time 30 / punctuation off
+            </strong>
+          </article>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <p>static core clone built with separate HTML, CSS, and JS files</p>
+      </footer>
+    </div>
+  </body>
+</html>
